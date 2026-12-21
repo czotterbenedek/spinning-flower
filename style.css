@@ -7,6 +7,8 @@
   --accent: #d95d84;
   --accent-deep: #be476d;
   --accent-soft: #f7c3d4;
+  --sun-accent: #d48917;
+  --sun-deep: #b86f09;
   --card-bg: rgba(255, 255, 255, 0.72);
   --card-border: rgba(255, 255, 255, 0.9);
   --shadow-soft: 0 24px 60px rgba(145, 62, 92, 0.14);
@@ -87,7 +89,7 @@ body {
   }
 }
 
-/* Greeting Screen */
+/* 1. Greeting Screen */
 .greeting-screen {
   position: fixed;
   inset: 0;
@@ -100,9 +102,9 @@ body {
     max(20px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-left));
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.7s;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.65s;
 }
 
 .greeting-screen.is-exiting {
@@ -220,17 +222,187 @@ body {
   transform: translateX(3px);
 }
 
-/* 3D Bouquet Stage */
+/* 2. Bouquet Inventory Screen */
+.inventory-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.55s;
+}
+
+.inventory-screen.is-hidden {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+}
+
+.inventory-container {
+  width: 100%;
+  max-width: 760px;
+  margin: auto 0;
+}
+
+.inventory-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.inventory-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 6.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.inventory-subtitle {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.bouquet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bouquet-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  border-radius: 26px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease;
+}
+
+.bouquet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 66px rgba(145, 62, 92, 0.18);
+}
+
+.bouquet-card__badge {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.bouquet-card__badge svg {
+  width: 58px;
+  height: 58px;
+}
+
+.bouquet-card__body {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.bouquet-card__tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  background: rgba(247, 195, 212, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.bouquet-card__tag--sun {
+  color: var(--sun-deep);
+  background: rgba(253, 218, 132, 0.45);
+}
+
+.bouquet-card__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.bouquet-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.bouquet-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e77599 0%, #d4557e 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(212, 85, 126, 0.28),
+              inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.bouquet-card__btn--sun {
+  background: linear-gradient(135deg, #f3b233 0%, #db8c14 100%);
+  box-shadow: 0 10px 22px rgba(219, 140, 20, 0.28),
+              inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.bouquet-card__btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.bouquet-card__btn:active {
+  transform: scale(0.97);
+}
+
+/* 3. 3D Bouquet Stage */
 .bouquet-stage {
   position: fixed;
   inset: 0;
   z-index: 10;
   opacity: 1;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
 }
 
 .bouquet-stage.is-hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -246,6 +418,43 @@ body {
   cursor: grabbing;
 }
 
+.back-btn {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 22px rgba(145, 62, 92, 0.1);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-deep);
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
 .stage-header {
   position: fixed;
   top: max(18px, env(safe-area-inset-top));
@@ -254,7 +463,8 @@ body {
   text-align: center;
   pointer-events: none;
   z-index: 12;
-  width: calc(100% - 32px);
+  width: calc(100% - 210px);
+  min-width: 180px;
 }
 
 .stage-subtitle {
@@ -268,7 +478,7 @@ body {
 
 .stage-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.65rem, 5.2vw, 2.25rem);
+  font-size: clamp(1.5rem, 4.8vw, 2.2rem);
   font-weight: 600;
   font-style: italic;
   color: var(--ink-primary);
@@ -352,6 +562,23 @@ body {
 
 .is-hidden {
   display: none;
+}
+
+@media (max-width: 640px) {
+  .bouquet-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bouquet-card {
+    padding: 20px 18px 18px;
+    border-radius: 22px;
+  }
+
+  .stage-header {
+    top: max(62px, calc(env(safe-area-inset-top) + 44px));
+    width: calc(100% - 32px);
+  }
 }
 
 @media (max-width: 480px) {

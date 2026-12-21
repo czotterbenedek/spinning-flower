@@ -30,7 +30,7 @@
     <div class="sun-glow sun-glow--secondary"></div>
   </div>
 
-  <!-- Greeting Screen -->
+  <!-- 1. Greeting Screen -->
   <main id="greeting-screen" class="greeting-screen">
     <div class="greeting-card">
       <div class="rose-crest" aria-hidden="true">
@@ -57,24 +57,104 @@
       <p class="eyebrow">A little something for you</p>
       <h1 class="greeting-title">For You, My Love</h1>
       <p class="greeting-message">
-        I wanted to give you flowers that never wilt — a bouquet of pink roses,
-        spinning just for you.
+        I wanted to give you flowers that never wilt — pick a bouquet below
+        and spin it anytime you miss me.
       </p>
 
       <button id="open-btn" class="open-btn" type="button">
-        <span class="open-btn__text">Open Your Roses</span>
+        <span class="open-btn__text">View Your Bouquets</span>
         <span class="open-btn__icon" aria-hidden="true">→</span>
       </button>
     </div>
   </main>
 
-  <!-- 3D Bouquet Stage -->
-  <section id="bouquet-stage" class="bouquet-stage is-hidden" aria-label="Interactive 3D bouquet of pink roses">
+  <!-- 2. Bouquet Inventory Screen -->
+  <section id="inventory-screen" class="inventory-screen is-hidden" aria-label="Bouquet collection">
+    <div class="inventory-container">
+      <header class="inventory-header">
+        <p class="eyebrow">Your Flower Collection</p>
+        <h2 class="inventory-title">Choose a Bouquet</h2>
+        <p class="inventory-subtitle">Each one is made to bloom forever.</p>
+      </header>
+
+      <div class="bouquet-grid">
+        <!-- Bouquet 1: Blush Pink Roses -->
+        <article class="bouquet-card" data-bouquet="blush-roses">
+          <div class="bouquet-card__badge bouquet-card__badge--rose" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" fill="#ffe6ee" />
+              <path d="M32 16C25.5 16 20 21 20 27.5C20 35 27 40 32 43C37 40 44 35 44 27.5C44 21 38.5 16 32 16Z" fill="#f7a8c0" />
+              <path d="M32 20.5C28 20.5 25 23.5 25 27C25 31 29 34 32 36C35 34 39 31 39 27C39 23.5 36 20.5 32 20.5Z" fill="#e4668d" />
+              <path d="M32 43V52" stroke="#3c6e33" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M32 47C28.5 47 26 45 25 42.5C28 42.2 30.5 43.8 32 47Z" fill="#4c833f" />
+              <path d="M32 48C35.5 48 38 46 39 43.5C36 43.2 33.5 44.8 32 48Z" fill="#386a2f" />
+            </svg>
+          </div>
+          <div class="bouquet-card__body">
+            <span class="bouquet-card__tag">27 Blooms</span>
+            <h3 class="bouquet-card__title">Blush Pink Roses</h3>
+            <p class="bouquet-card__desc">
+              Soft pastel pink roses with fresh green leaves, wrapped in warm sunlight.
+            </p>
+          </div>
+          <button class="bouquet-card__btn" type="button" data-open-bouquet="blush-roses">
+            <span>Open Bouquet</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- Bouquet 2: Sunlit Sunflowers -->
+        <article class="bouquet-card" data-bouquet="sunflowers">
+          <div class="bouquet-card__badge bouquet-card__badge--sunflower" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" fill="#fff3d6" />
+              <g transform="translate(32 28)">
+                <ellipse cx="0" cy="-12" rx="3.4" ry="7" fill="#f7b924" />
+                <ellipse cx="0" cy="12" rx="3.4" ry="7" fill="#f7b924" />
+                <ellipse cx="-12" cy="0" rx="7" ry="3.4" fill="#f7b924" />
+                <ellipse cx="12" cy="0" rx="7" ry="3.4" fill="#f7b924" />
+                <ellipse cx="-8.5" cy="-8.5" rx="3.4" ry="7" transform="rotate(-45 -8.5 -8.5)" fill="#fcc838" />
+                <ellipse cx="8.5" cy="-8.5" rx="3.4" ry="7" transform="rotate(45 8.5 -8.5)" fill="#fcc838" />
+                <ellipse cx="-8.5" cy="8.5" rx="3.4" ry="7" transform="rotate(45 -8.5 8.5)" fill="#fcc838" />
+                <ellipse cx="8.5" cy="8.5" rx="3.4" ry="7" transform="rotate(-45 8.5 8.5)" fill="#fcc838" />
+                <circle cx="0" cy="0" r="7.2" fill="#59351c" />
+                <circle cx="0" cy="0" r="4.8" fill="#734828" />
+              </g>
+              <path d="M32 41V52" stroke="#3c6e33" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M32 46.5C28.5 46.5 26 44.5 25 42C28 41.7 30.5 43.3 32 46.5Z" fill="#4c833f" />
+              <path d="M32 47.5C35.5 47.5 38 45.5 39 43C36 42.7 33.5 44.3 32 47.5Z" fill="#386a2f" />
+            </svg>
+          </div>
+          <div class="bouquet-card__body">
+            <span class="bouquet-card__tag bouquet-card__tag--sun">19 Blooms</span>
+            <h3 class="bouquet-card__title">Sunlit Sunflowers</h3>
+            <p class="bouquet-card__desc">
+              Bright golden sunflowers with lush green foliage — because you're my sunshine.
+            </p>
+          </div>
+          <button class="bouquet-card__btn bouquet-card__btn--sun" type="button" data-open-bouquet="sunflowers">
+            <span>Open Bouquet</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 3D Bouquet Stage -->
+  <section id="bouquet-stage" class="bouquet-stage is-hidden" aria-label="Interactive 3D bouquet">
     <canvas id="rose-canvas"></canvas>
 
+    <button id="back-to-inventory-btn" class="back-btn" type="button" aria-label="Back to bouquets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+      <span>Bouquets</span>
+    </button>
+
     <header class="stage-header">
-      <p class="stage-subtitle">Forever in bloom</p>
-      <h2 class="stage-title">For You, Always</h2>
+      <p id="stage-subtitle" class="stage-subtitle">Forever in bloom</p>
+      <h2 id="stage-title" class="stage-title">For You, Always</h2>
     </header>
 
     <div class="stage-controls">
